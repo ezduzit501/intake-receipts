@@ -744,10 +744,10 @@ fn impostor_cannot_log_or_respond_as_staff() {
 
 // ---------------------------------------------------------------- compiled wasm
 
-#[test]
-fn compiled_wasm_smoke() {
-    let path =
-        std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../artifacts/intake_sla.wasm");
+fn run_wasm_smoke(file: &str) {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../artifacts")
+        .join(file);
     let Ok(wasm) = std::fs::read(&path) else {
         std::println!("skipping: {} not built", path.display());
         return;
@@ -768,8 +768,24 @@ fn compiled_wasm_smoke() {
     client.mark_overdue(&b);
     client.book(&a, &owner);
     client.close(&a, &owner, &CloseOutcome::Retained);
+    assert_eq!(
+        client.try_respond(&a, &owner, &ResponseOutcome::Reached),
+        Err(Ok(Error::AlreadyResponded))
+    );
     let sc = client.scorecard(&firm);
     assert_eq!(sc.sla_bps, 5_000);
     assert_eq!(sc.stats.retained, 1);
     assert_eq!(client.firm_leads(&firm, &0, &10).len(), 2);
+}
+
+/// Runs the committed soroban-sdk 30 release wasm.
+#[test]
+fn compiled_wasm_smoke() {
+    run_wasm_smoke("intake_sla.wasm");
+}
+
+/// Runs the committed soroban-sdk 27 build of the same source.
+#[test]
+fn compiled_sdk27_wasm_smoke() {
+    run_wasm_smoke("intake_sla.sdk27.wasm");
 }

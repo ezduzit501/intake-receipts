@@ -40,7 +40,7 @@ Soroban contract in Rust (soroban-sdk 30.1.0): typed errors, typed structs and e
 ## Proof
 
 - intake-sla contract ID: pending deploy
-- Wasm: `artifacts/intake_sla.wasm`, SHA-256 in `artifacts/SHA256SUMS`
+- Wasm: `artifacts/intake_sla.wasm` (soroban-sdk 30.1.0, SHA-256 515e3ffd781f4a2587521048a35ee0dfe52583c1b1cf3cfe9d6f6fb76d97bbaf) and `artifacts/intake_sla.sdk27.wasm` (same source, soroban-sdk 27.0.6, SHA-256 28ee5a43e757611835ea52c5e250b3fdb7a9eac8f8d65f528ff1c687631f1603). The deploy script picks the one the network protocol supports.
 - After `node scripts/deploy-and-seed.mjs` runs, every tx hash with its stellar.expert link is in `deployments/testnet.json`.
 - Earlier v1 proof, made by the earlier version of this repo (classic ManageData transaction, not this contract): https://stellar.expert/explorer/testnet/tx/cb334cb347a47352a2d2644056022e4be3131cdcdc268e2ec18e230fbf4af7b7 , recorded in `proofs/v1-2026-12-25.json`.
 
@@ -57,7 +57,7 @@ Environment variables: none required.
 
 ## Honest scope
 
-Real: the contract, 28 contract tests, the committed wasm, the deploy script, the dashboard and its simulation tests, CI. Simulated: the dashboard data until a deployment file exists. All firms, leads and people are fictional. Not done: testnet deployment of the new contract (pending deploy), phone system or CRM integration, wallet signing in the dashboard, mainnet. No users, customers or partners are claimed. The contract proves when a lead was logged and answered on chain, not that a call happened in real life. Not legal advice.
+Real: the contract, 29 contract tests, both committed wasm builds, the deploy script, the dashboard and its simulation tests, CI. Simulated: the dashboard data until a deployment file exists. All firms, leads and people are fictional. Not done: testnet deployment of the new contract (pending deploy), phone system or CRM integration, wallet signing in the dashboard, mainnet. No users, customers or partners are claimed. The contract proves when a lead was logged and answered on chain, not that a call happened in real life. Not legal advice.
 
 ## Builder
 

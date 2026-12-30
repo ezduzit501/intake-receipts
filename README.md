@@ -97,7 +97,7 @@ The firm hashes its own record, for example its internal lead id plus a timestam
 
 ## Stellar tech used
 
-- **Soroban smart contract** in Rust, soroban-sdk 30.1.0, built for `wasm32v1-none`.
+- **Soroban smart contract** in Rust, soroban-sdk 30.1.0, built for `wasm32v1-none`. The same source is also built against soroban-sdk 27.0.6 in case the network is on Protocol 27 to 29. The deploy script reads the live protocol version and picks the matching build. Both wasm files run in the test suite, and every test except the sdk 30 wasm run also passes when the source is compiled against sdk 27 (an older host can not load the newer wasm).
 - **Ledger timestamp** as the only clock (`env.ledger().timestamp()`).
 - **`require_auth`** on the owner for admin calls and on the named staff address for lead writes.
 - **Persistent and instance storage** with TTL extension, typed `#[contracttype]` structs and enums, `#[contractevent]` events.
@@ -109,7 +109,7 @@ The firm hashes its own record, for example its internal lead id plus a timestam
 Environment variables: none required. No secrets are needed for anything below.
 
 ```bash
-# Contract: 28 unit tests, including one that runs the committed wasm
+# Contract: 29 unit tests, including runs of both committed wasm builds
 cargo test
 
 # Simulation logic tests (Node 20+)
@@ -125,16 +125,16 @@ Deploy your own copy to testnet and seed the fictional demo firm (needs network 
 npm ci --prefix scripts && node scripts/deploy-and-seed.mjs
 ```
 
-It makes fresh throwaway keypairs, funds them with friendbot, uploads `artifacts/intake_sla.wasm`, deploys it, and runs a story that touches every state: two fast answers (one retained, one not a fit), an SLA change, one late answer (breach, then lost), one lead nobody answers (flagged overdue by an outside account), one booked consult left open, and one response left open. It writes `deployments/testnet.json` and `web/deployment.json` with the contract ID, wasm hash and every transaction hash with its stellar.expert link. It never writes or prints a secret. The same steps run from the **Deploy to testnet** GitHub Action (manual trigger).
+It makes fresh throwaway keypairs, funds them with friendbot, uploads `artifacts/intake_sla.wasm` (or the sdk 27 build on an older protocol), deploys it, and runs a story that touches every state: two fast answers (one retained, one not a fit), an SLA change, one late answer (breach, then lost), one lead nobody answers (flagged overdue by an outside account), one booked consult left open, and one response left open. It writes `deployments/testnet.json` and `web/deployment.json` with the contract ID, wasm hash and every transaction hash with its stellar.expert link. It never writes or prints a secret. The same steps run from the **Deploy to testnet** GitHub Action (manual trigger).
 
 ### Build the wasm
 
-soroban-sdk 30 must be built through the Stellar CLI:
+soroban-sdk 30 must be built through the Stellar CLI. The script rebuilds both committed files and rewrites `artifacts/SHA256SUMS`. The builds are reproducible: a rebuild gives the same hashes.
 
 ```bash
 cargo install --locked stellar-cli@30.1.0 --no-default-features
-stellar contract build --package intake-sla
-sha256sum target/wasm32v1-none/release/intake_sla.wasm   # compare with artifacts/SHA256SUMS
+./scripts/build-wasm.sh
+sha256sum -c artifacts/SHA256SUMS
 ```
 
 ## Dashboard
@@ -149,7 +149,10 @@ sha256sum target/wasm32v1-none/release/intake_sla.wasm   # compare with artifact
 
 **intake-sla contract (this version): pending deploy.** The sandbox this version was built in can not reach Stellar testnet. Once `node scripts/deploy-and-seed.mjs` or the Deploy to testnet action runs, the contract ID and every transaction are in `deployments/testnet.json`, and the dashboard shows them.
 
-Committed wasm: `artifacts/intake_sla.wasm`, SHA-256 in `artifacts/SHA256SUMS`.
+Committed wasm (SHA-256, also in `artifacts/SHA256SUMS`):
+
+- `artifacts/intake_sla.wasm` (soroban-sdk 30.1.0): `515e3ffd781f4a2587521048a35ee0dfe52583c1b1cf3cfe9d6f6fb76d97bbaf`
+- `artifacts/intake_sla.sdk27.wasm` (soroban-sdk 27.0.6): `28ee5a43e757611835ea52c5e250b3fdb7a9eac8f8d65f528ff1c687631f1603`
 
 **v1 proof (earlier version).** Made by the earlier version of this repo, a 9-line SHA-256 helper that anchored one hash with a classic ManageData transaction and a hash memo. It is not a Soroban contract and was not made by the code in `contracts/`. Kept in `proofs/v1-2026-12-25.json`.
 
@@ -158,7 +161,7 @@ Committed wasm: `artifacts/intake_sla.wasm`, SHA-256 in `artifacts/SHA256SUMS`.
 
 ## Honest scope
 
-- **Real:** the Soroban contract, its 28 tests, the committed wasm and hash, the deploy script, the simulation and its tests, the dashboard, CI.
+- **Real:** the Soroban contract, its 29 tests, both committed wasm builds and their hashes, the deploy script, the simulation and its tests, the dashboard, CI.
 - **Simulated:** everything the dashboard shows until a deployment file exists. All firms, leads and people are fictional.
 - **Not done yet:** the new contract is not deployed (pending deploy). No phone system or CRM integration: a firm would call `log_lead` from its own system. No wallet in the dashboard. No mainnet. No paying customers, partners or users are claimed.
 - **Known limits:** the ledger clock moves in steps of about 5 seconds, so response times are accurate to a ledger, not to the second. The contract proves when a lead was logged and answered on chain. It can not prove a call happened in real life. That still depends on staff logging honestly and promptly, which the timestamps make visible.
@@ -169,8 +172,10 @@ Not legal advice. This tool tracks response times. It does not judge any rule of
 
 ```
 contracts/intake-sla/src/lib.rs    contract: types, errors, events, storage, functions
-contracts/intake-sla/src/test.rs   28 tests: story, rules, errors, auth, events, wasm smoke
-artifacts/intake_sla.wasm          release build, hash in artifacts/SHA256SUMS
+contracts/intake-sla/src/test.rs   29 tests: story, rules, errors, auth, events, wasm smoke
+artifacts/intake_sla.wasm          release build (sdk 30), hashes in artifacts/SHA256SUMS
+artifacts/intake_sla.sdk27.wasm    same source built with sdk 27 for older protocols
+scripts/build-wasm.sh              rebuilds both wasm files and SHA256SUMS
 scripts/deploy-and-seed.mjs        testnet deploy and fictional seed story
 web/index.html, styles.css, app.js dashboard (live read or simulation)
 web/sim.js                         pure JS mirror of the contract rules

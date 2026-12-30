@@ -37,8 +37,12 @@ const RPC_URL = process.env.RPC_URL || "https://soroban-testnet.stellar.org";
 const FRIENDBOT = process.env.FRIENDBOT_URL || "https://friendbot.stellar.org";
 const PASSPHRASE = Networks.TESTNET;
 const EXPLORER = "https://stellar.expert/explorer/testnet";
-const WASM_FILE = "artifacts/intake_sla.wasm";
-const MIN_PROTOCOL = 30; // soroban-sdk 30 output
+// Same contract source, two builds. The deploy picks the one the live
+// network supports (see scripts/build-wasm.sh).
+const BUILDS = [
+  { file: "artifacts/intake_sla.wasm", minProtocol: 30, sdk: "30.1.0" },
+  { file: "artifacts/intake_sla.sdk27.wasm", minProtocol: 27, sdk: "27.0.6" },
+];
 
 // The demo SLA target. Short so the breach part of the story fits in a run.
 const SLA_SECONDS = 60;
@@ -120,13 +124,11 @@ async function main() {
   const latest = await server.getLatestLedger();
   const protocol = Number(latest.protocolVersion);
   log(`testnet ledger ${latest.sequence}, protocol ${protocol}`);
-  if (protocol < MIN_PROTOCOL) {
-    throw new Error(`testnet protocol ${protocol} is older than ${MIN_PROTOCOL}. This wasm is built with soroban-sdk 30.`);
-  }
-
-  const wasm = readFileSync(join(ROOT, WASM_FILE));
+  const pick = BUILDS.find((b) => protocol >= b.minProtocol);
+  if (!pick) throw new Error(`testnet protocol ${protocol} is older than any committed build`);
+  const wasm = readFileSync(join(ROOT, pick.file));
   const wasmHash = sha256(wasm);
-  log(`using ${WASM_FILE}, sha256 ${wasmHash.toString("hex")}`);
+  log(`using ${pick.file} (soroban-sdk ${pick.sdk}), sha256 ${wasmHash.toString("hex")}`);
 
   // Roles. Fictional firm, fictional people, throwaway keys.
   const owner = await fund("firm owner");
@@ -225,10 +227,10 @@ async function main() {
     network: "testnet",
     rpcUrl: RPC_URL,
     protocolVersion: protocol,
-    sorobanSdk: "30.1.0",
+    sorobanSdk: pick.sdk,
     contractId,
     contractUrl: `${EXPLORER}/contract/${contractId}`,
-    wasmFile: WASM_FILE,
+    wasmFile: pick.file,
     wasmSha256: wasmHash.toString("hex"),
     deployedAt: new Date().toISOString(),
     note: "Fictional demo firm and fictional leads. Only salted SHA-256 hashes went on chain.",
