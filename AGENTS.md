@@ -1,32 +1,27 @@
-# AGENTS.md: Intake Receipts
+# AGENTS.md: Intake SLA
 
-For judges and coding agents verifying this Stellar Hacks: Full Orbit submission.
-
-## How to run
+Commands for judges and coding agents. Environment variables: none required. Never add secrets, seed phrases or private keys to this repo.
 
 ```bash
-npm install
-npm test
-npm start
-# open http://localhost:4173
+cargo test                      # 28 contract tests
+cargo fmt --all -- --check
+cargo clippy --all-targets -- -D warnings
+sha256sum -c artifacts/SHA256SUMS
+npm test                        # simulation tests (node --test)
+npm start                       # dashboard at http://localhost:4173
+npm ci --prefix scripts && node scripts/deploy-and-seed.mjs   # deploy your own testnet copy
 ```
 
-Optional and last, because it overwrites `proof.json`:
+Build the wasm with the Stellar CLI (soroban-sdk 30 requires it):
 
 ```bash
-npm run demo
+cargo install --locked stellar-cli@30.1.0 --no-default-features
+stellar contract build --package intake-sla
 ```
 
-Environment variables: none required. Do not add secrets, seed phrases, or private keys to this repo or to any command you run from it. Testnet only, no real money.
+Facts:
 
-## Stellar proof
-
-No Soroban contract is claimed. Stellar testnet transaction `cb334cb347a47352a2d2644056022e4be3131cdcdc268e2ec18e230fbf4af7b7`, issuer `GCR5KEOIWY4AF6X6JXQVAKCJZLXTK3U5DGJH7LM6GX3M3GAIRRAOPN6U`, receipt hash `4030413021b5b88c2913b6fc5fda5819f9413099b0f8c6cfe7f4dda137783f92`, in README.md and `proof.json`.
-
-## Honest limits
-
-Testnet proof of concept with a throwaway issuer, not a production identity. No mainnet, payments, telephony, office integration, or legal advice is claimed. No public live demo link and no YouTube or Vimeo video are claimed.
-
-## Video
-
-Demo videos are optional for this hackathon. No YouTube or Vimeo link is claimed in this repo unless the README lists one. Any `demo-60s.mp4` file in the repo root is a local demo file, not a hosted video link.
+- Contract source: `contracts/intake-sla/src/lib.rs`. Tests: `contracts/intake-sla/src/test.rs`.
+- New contract: pending deploy. After a deploy, the contract ID and every tx hash are in `deployments/testnet.json`.
+- `proofs/v1-2026-12-25.json` is the earlier v1 classic ManageData transaction, made by the earlier version of this repo. It is not this contract.
+- All demo data is fictional. Not legal advice. Testnet only.

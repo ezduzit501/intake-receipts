@@ -1,10 +1,10 @@
-# Intake Receipts submission copy
+# Intake SLA: DoraHacks submission text
 
-Status: Submitted. DoraHacks build 57484
+Build 57484 ("Intake Receipts"), Stellar Hacks: Full Orbit. Paste-ready.
 
 ## Name
 
-Intake Receipts
+Intake SLA
 
 ## Tagline
 
@@ -12,54 +12,53 @@ Proof every lead got a callback.
 
 ## Short description
 
-Intake Receipts anchors a hash of the call, callback, and consultation record so an owner can prove follow-up happened without putting client details on chain.
+An on-chain speed-to-lead scorecard for small law firms. Each inquiry is stamped with the ledger time when it is logged, the first response is measured on the same clock, and ignored leads can be flagged by anyone. Only a salted hash of each lead goes on chain.
+
+## Who it is for
+
+Small law firm owners who pay for ads, answering services or intake staff, and the vendors who want to prove the response times they promise.
 
 ## Problem
 
-Missed calls and slow callbacks leak cases and jobs. Owners often cannot prove whether follow-up happened, or when.
+People looking for a lawyer often contact more than one firm, and slow callbacks lose cases. Firms pay vendors to answer leads, but the response time report usually comes from the vendor being judged, in a file anyone can edit. Nobody can prove how fast leads were really answered.
 
 ## Solution
 
-Intake Receipts anchors a hash of the call, callback, and consultation record so an owner can prove follow-up happened without putting client details on chain. Categories: missed-call, callback, consultation-booked.
+A Soroban contract that keeps a tamper-evident response-time record:
+
+- The firm registers with an SLA target in seconds and adds staff keys (a person or a phone system).
+- `log_lead` takes a salted SHA-256 of the firm's own record and a source (Call, Web, Text, Referral). The contract sets `received_at` from the ledger. It can not be backdated. Duplicates are rejected.
+- `respond` records the first response only and computes `response_seconds` and `within_sla`.
+- `mark_overdue` can be called by anyone once a waiting lead is past its target, so ignoring a lead still counts as a breach.
+- `book` and `close` (Retained, NotAFit, Lost) complete the pipeline.
+- `scorecard` returns SLA % in basis points, average, fastest and slowest response, bookings and outcomes, all kept up to date on every event.
 
 ## How Stellar is used
 
-The private record stays off chain. The app hashes subject ID, category, timestamp, and record text with SHA-256 (`src/receipt.js`), then anchors only that hash on Stellar testnet with a ManageData entry named `intake_receipt` and a hash memo (`src/demo-testnet.js`). A verifier recomputes the hash from the record the owner chooses to reveal. No personal data or document text is stored on chain. There is no Soroban contract in this build, and none is claimed.
+Soroban contract in Rust (soroban-sdk 30.1.0): typed errors, typed structs and enums, events on every state change, `require_auth` on the owner and on the named staff key, persistent storage with TTL extension, checked math. The ledger timestamp is the only clock. The dashboard reads the contract over Soroban RPC with `@stellar/stellar-sdk` 15 (read-only simulation, no wallet). The deploy script uses friendbot-funded throwaway testnet accounts.
 
 ## Proof
 
-- Network: Stellar testnet
-- Category: `missed-call`
-- Issued at: `2026-12-29T14:13:36.840Z`
-- Receipt hash: `4030413021b5b88c2913b6fc5fda5819f9413099b0f8c6cfe7f4dda137783f92`
-- Issuer: `GCR5KEOIWY4AF6X6JXQVAKCJZLXTK3U5DGJH7LM6GX3M3GAIRRAOPN6U` (https://stellar.expert/explorer/testnet/account/GCR5KEOIWY4AF6X6JXQVAKCJZLXTK3U5DGJH7LM6GX3M3GAIRRAOPN6U)
-- Transaction: `cb334cb347a47352a2d2644056022e4be3131cdcdc268e2ec18e230fbf4af7b7` (https://stellar.expert/explorer/testnet/tx/cb334cb347a47352a2d2644056022e4be3131cdcdc268e2ec18e230fbf4af7b7)
+- intake-sla contract ID: pending deploy
+- Wasm: `artifacts/intake_sla.wasm`, SHA-256 in `artifacts/SHA256SUMS`
+- After `node scripts/deploy-and-seed.mjs` runs, every tx hash with its stellar.expert link is in `deployments/testnet.json`.
+- Earlier v1 proof, made by the earlier version of this repo (classic ManageData transaction, not this contract): https://stellar.expert/explorer/testnet/tx/cb334cb347a47352a2d2644056022e4be3131cdcdc268e2ec18e230fbf4af7b7 , recorded in `proofs/v1-2026-12-25.json`.
 
-## Judge quickstart
+## How to run
 
 ```bash
-npm install
+cargo test
 npm test
-npm start
-# open http://localhost:4173
+npm start            # http://localhost:4173
+npm ci --prefix scripts && node scripts/deploy-and-seed.mjs   # deploy your own testnet copy
 ```
 
-Create a receipt hash on the page, paste it into the verify box, change one character in the record, and create again to see the mismatch. Then open the transaction link above. Note: `npm run demo` anchors a fresh hash from a new Friendbot-funded testnet account and overwrites `proof.json`, so verify the committed proof first.
-
-## 60 second video script
-
-0:00 to 0:10. "Proof every lead got a callback. Missed calls and slow callbacks leak cases and jobs. Owners often cannot prove whether follow-up happened, or when."
-0:10 to 0:30. Show the page. Create a receipt hash. Point out the record text never leaves the browser in this step.
-0:30 to 0:45. Paste the hash into the verify box, change one character, create again, show the no match verdict.
-0:45 to 0:60. Open the Stellar Expert transaction. Show the hash memo and the `intake_receipt` entry. Close with the honest scope line below.
+Environment variables: none required.
 
 ## Honest scope
 
-Working testnet proof of concept built during Stellar Hacks: Full Orbit by James Hensley, Reclaimed Ventures. Production identity, sponsor countersignature, payments, telephony integration, and mainnet deployment are not claimed.
+Real: the contract, 28 contract tests, the committed wasm, the deploy script, the dashboard and its simulation tests, CI. Simulated: the dashboard data until a deployment file exists. All firms, leads and people are fictional. Not done: testnet deployment of the new contract (pending deploy), phone system or CRM integration, wallet signing in the dashboard, mainnet. No users, customers or partners are claimed. The contract proves when a lead was logged and answered on chain, not that a call happened in real life. Not legal advice.
 
-## Still needed before submitting or updating
+## Builder
 
-- Public repo URL pasted into the submission form (no repo URL is recorded in this folder).
-- Live demo URL, or a clear note that judges run it locally with the quickstart above.
-- 60 second video recorded from the script above.
-- Logo from `public/logo.png` where present.
+James Hensley, founder of Reclaimed Ventures LLC (SealReady and On Paper), Conway, Arkansas.

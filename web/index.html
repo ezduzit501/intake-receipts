@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intake SLA: proof every lead got a callback</title>
+  <meta name="description" content="An on-chain speed-to-lead scorecard for small law firms. Tamper-evident response times on Stellar, with no client data on chain.">
+  <meta name="theme-color" content="#121417">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121417'/%3E%3Ccircle cx='16' cy='17' r='9' fill='none' stroke='%2300e5d0' stroke-width='3'/%3E%3Cpath d='M12 17l3 3 5-6' fill='none' stroke='%2300e5d0' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#top" aria-label="Intake SLA home">
+        <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#1a1d21"/>
+          <rect x="17" y="4" width="6" height="4" rx="1.5" fill="#00e5d0"/>
+          <circle cx="20" cy="22" r="12" fill="none" stroke="#00e5d0" stroke-width="3"/>
+          <path d="M14.5 22.5l4 4 7-8" fill="none" stroke="#e8ecef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span><strong>Intake SLA</strong><small>Speed-to-lead scorecard on Stellar</small></span>
+      </a>
+      <div class="modes" role="tablist" aria-label="Data source">
+        <button id="mode-live" role="tab" aria-selected="false" type="button" hidden>Live testnet</button>
+        <button id="mode-sim" role="tab" aria-selected="true" type="button">Simulation</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="banner" class="banner" role="status" hidden></div>
+
+  <main id="main" class="wrap">
+    <section class="hero" id="top">
+      <p class="eyebrow">For small law firms and the vendors they pay</p>
+      <h1>Proof every lead got a callback.</h1>
+      <p class="lede">Each inquiry gets a ledger timestamp the moment it is logged. The first response is measured on the same clock and can not be edited. Only a salted hash of the lead goes on chain, never a name or phone number.</p>
+    </section>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <div>
+          <h2 id="board-title"><span id="firm-name">Firm scorecard</span></h2>
+          <p class="muted" id="firm-meta"></p>
+        </div>
+        <div class="clock" id="clock-box">
+          <span class="clock-label" id="clock-label">Simulated clock</span>
+          <span class="clock-time" id="clock-time">--:--:--</span>
+        </div>
+      </div>
+
+      <div class="grid-top">
+        <article class="card ring-card" aria-labelledby="ring-title">
+          <h3 id="ring-title" class="card-title">Answered inside target</h3>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 140 140" role="img" aria-labelledby="ring-text">
+              <circle class="ring-track" cx="70" cy="70" r="58"/>
+              <circle class="ring-fill" id="ring-fill" cx="70" cy="70" r="58"/>
+            </svg>
+            <div class="ring-center">
+              <span class="ring-pct" id="ring-pct">0%</span>
+              <span class="ring-sub" id="ring-text">No data yet</span>
+            </div>
+          </div>
+          <p class="ring-foot muted" id="ring-foot"></p>
+        </article>
+
+        <div class="kpis">
+          <article class="kpi"><span class="kpi-label">Average first response</span><span class="kpi-value" id="kpi-avg">0s</span></article>
+          <article class="kpi"><span class="kpi-label">Fastest</span><span class="kpi-value" id="kpi-fast">0s</span></article>
+          <article class="kpi"><span class="kpi-label">Slowest</span><span class="kpi-value" id="kpi-slow">0s</span></article>
+          <article class="kpi warn"><span class="kpi-label">Waiting now</span><span class="kpi-value" id="kpi-wait">0</span></article>
+          <article class="kpi bad"><span class="kpi-label">Breaches</span><span class="kpi-value" id="kpi-breach">0</span></article>
+          <article class="kpi"><span class="kpi-label">Retained</span><span class="kpi-value" id="kpi-ret">0</span></article>
+        </div>
+      </div>
+
+      <div class="grid-mid">
+        <article class="card" aria-labelledby="funnel-title">
+          <h3 id="funnel-title" class="card-title">Lead pipeline</h3>
+          <ol class="funnel" id="funnel"></ol>
+        </article>
+        <article class="card" aria-labelledby="breach-title">
+          <h3 id="breach-title" class="card-title">Breaches <span class="count" id="breach-count">0</span></h3>
+          <ul class="breaches" id="breaches"></ul>
+        </article>
+      </div>
+
+      <div class="grid-low">
+        <article class="card leads-card" aria-labelledby="leads-title">
+          <h3 id="leads-title" class="card-title">Leads <span class="muted small">select one to see its timeline</span></h3>
+          <div class="table-scroll">
+            <table class="leads">
+              <thead><tr><th>#</th><th>Source</th><th>Received</th><th>Status</th><th>First response</th><th>Target</th><th class="hide-sm">Lead hash</th></tr></thead>
+              <tbody id="lead-rows"></tbody>
+            </table>
+          </div>
+        </article>
+        <article class="card timeline-card" aria-labelledby="tl-title" aria-live="polite">
+          <h3 id="tl-title" class="card-title">Lead timeline</h3>
+          <div id="timeline"><p class="muted">Pick a lead.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="card console" id="console" aria-labelledby="console-title">
+      <div class="console-head">
+        <h2 id="console-title">Simulation console</h2>
+        <p class="muted">Runs in your browser with the same rules as the contract (web/sim.js). Fictional data only. Nothing is sent anywhere.</p>
+      </div>
+      <div class="console-grid">
+        <div class="panel">
+          <h3>1. Clock and signer</h3>
+          <div class="btn-row" role="group" aria-label="Advance the simulated clock">
+            <button type="button" data-advance="15">+15s</button>
+            <button type="button" data-advance="60">+1m</button>
+            <button type="button" data-advance="300">+5m</button>
+            <button type="button" data-advance="900">+15m</button>
+            <button type="button" id="play" aria-pressed="false">Play x10</button>
+          </div>
+          <label for="actor">Sign as</label>
+          <select id="actor">
+            <option value="phone">Phone system key (staff)</option>
+            <option value="intake">Intake desk (staff)</option>
+            <option value="owner">Firm owner</option>
+            <option value="stranger">Stranger (not staff)</option>
+          </select>
+          <label for="sla-input">SLA target for new leads, seconds (owner only)</label>
+          <div class="inline">
+            <input id="sla-input" type="number" min="1" max="604800" step="1" value="300" inputmode="numeric">
+            <button type="button" id="set-sla">Set SLA</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>2. A lead comes in</h3>
+          <label for="source">Source</label>
+          <select id="source">
+            <option>Call</option><option>Web</option><option>Text</option><option>Referral</option>
+          </select>
+          <label for="note">Fictional intake note (hashed here with a random salt, then discarded)</label>
+          <input id="note" type="text" maxlength="120" value="Fictional caller: rear-ended on I-40, wants a consult" autocomplete="off">
+          <button type="button" class="primary" id="log-lead">Log lead</button>
+          <p class="hash-out" id="hash-out" aria-live="polite"></p>
+        </div>
+
+        <div class="panel">
+          <h3>3. Work the selected lead <span class="pill" id="sel-pill">none</span></h3>
+          <label for="resp-outcome">First response</label>
+          <div class="inline">
+            <select id="resp-outcome">
+              <option value="Reached">Reached</option>
+              <option value="Voicemail">Voicemail</option>
+              <option value="Text">Text</option>
+              <option value="NoAnswer">No answer</option>
+            </select>
+            <button type="button" id="respond">Respond</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" id="book">Book consult</button>
+            <button type="button" id="overdue">Flag overdue (anyone)</button>
+          </div>
+          <label for="close-outcome">Close</label>
+          <div class="inline">
+            <select id="close-outcome">
+              <option value="Retained">Retained</option>
+              <option value="NotAFit">Not a fit</option>
+              <option value="Lost">Lost</option>
+            </select>
+            <button type="button" id="close">Close lead</button>
+          </div>
+        </div>
+      </div>
+      <div class="console-foot">
+        <p id="toast" class="toast" role="status" aria-live="assertive"></p>
+        <div class="btn-row">
+          <button type="button" id="reset-demo">Reload sample morning</button>
+          <button type="button" id="reset-empty">Start empty</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="explain" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><b>Register.</b> The firm owner registers once with an SLA target, like 5 minutes, and adds intake staff keys. A phone system can hold its own key.</li>
+        <li><b>Log.</b> When an inquiry arrives, staff call <code>log_lead</code> with a salted SHA-256 of the firm's own lead record. The contract stamps the time from the ledger. Backdating is not possible and duplicates are rejected.</li>
+        <li><b>Respond.</b> The first <code>respond</code> call fixes the response time for good. If nobody answers in time, anyone can call <code>mark_overdue</code>, so an ignored lead still counts.</li>
+        <li><b>Prove.</b> <code>scorecard</code> returns SLA %, average, fastest and slowest response, bookings and outcomes. Anyone can read it. Only firm staff can write.</li>
+      </ol>
+      <div class="onoff">
+        <div><h3>On chain</h3><p>Firm name, staff addresses, SLA target, lead hash, source type, timestamps, response outcome, booking and close outcome.</p></div>
+        <div><h3>Never on chain</h3><p>Client names, phone numbers, emails, case facts, notes or recordings. The firm keeps the record and the salt.</p></div>
+      </div>
+    </section>
+
+    <section class="card proof" aria-labelledby="proof-title">
+      <h2 id="proof-title">Testnet proof</h2>
+      <div id="proof-new"></div>
+      <h3>Earlier v1 proof</h3>
+      <p class="muted">Made by the earlier version of this repo, a SHA-256 helper with a classic ManageData transaction. It is not this contract. Kept for the record in <code>proofs/v1-2026-12-25.json</code>.</p>
+      <p><a href="https://stellar.expert/explorer/testnet/tx/cb334cb347a47352a2d2644056022e4be3131cdcdc268e2ec18e230fbf4af7b7" target="_blank" rel="noopener">v1 transaction cb334cb3...f4af7b7 on stellar.expert</a></p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <p>Built by James Hensley, founder of Reclaimed Ventures LLC (SealReady and On Paper), Conway, Arkansas.</p>
+    <p>All firms, leads and people shown are fictional. Not legal advice. Stellar testnet only, no real money.</p>
+    <p><a href="https://github.com/ezduzit501/intake-receipts" target="_blank" rel="noopener">Source on GitHub</a> · MIT license</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
