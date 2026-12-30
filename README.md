@@ -119,6 +119,9 @@ npm test
 npm start
 ```
 
+**Deploy from GitHub, no local setup:** open this repo's **Actions** tab, pick **Deploy to testnet**, press **Run workflow**. It runs `scripts/deploy-and-seed.mjs` on GitHub's machines with fresh throwaway testnet accounts and commits `deployments/testnet.json` and `web/deployment.json` back to `main`.
+
+
 Deploy your own copy to testnet and seed the fictional demo firm (needs network access to soroban-testnet.stellar.org and friendbot):
 
 ```bash
