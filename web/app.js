@@ -175,7 +175,7 @@ function renderTimeline(v) {
       text: left >= 0 ? `Waiting. ${sim.formatDuration(left)} left on the target.` : `Waiting. ${sim.formatDuration(-left)} past the target.`,
     });
   }
-  const by = (a) => (a ? esc(/^G[A-Z2-7]{55}$/.test(a) ? `${a.slice(0, 6)}…${a.slice(-4)}` : a) : "");
+  const by = (a) => (a ? esc(/^[GC][A-Z2-7]{55}$/.test(a) ? `${a.slice(0, 6)}…${a.slice(-4)}` : a) : "");
   $("timeline").innerHTML = `
     <dl class="tl-head">
       <dt>Lead</dt><dd>#${lead.id} · ${esc(lead.source)}</dd>
