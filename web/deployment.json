@@ -1,0 +1,204 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "protocolVersion": 30,
+  "sorobanSdk": "30.1.0",
+  "contractId": "CDA5CQDSSVEQ5M4JZBZKPDLXVR7THOE6C2RQG6LHKZEZCX6PWLUC3GU4",
+  "contractUrl": "https://stellar.expert/explorer/testnet/contract/CDA5CQDSSVEQ5M4JZBZKPDLXVR7THOE6C2RQG6LHKZEZCX6PWLUC3GU4",
+  "wasmFile": "artifacts/intake_sla.wasm",
+  "wasmSha256": "515e3ffd781f4a2587521048a35ee0dfe52583c1b1cf3cfe9d6f6fb76d97bbaf",
+  "deployedAt": "2026-12-31T14:52:33.260Z",
+  "note": "Fictional demo firm and fictional leads. Only salted SHA-256 hashes went on chain.",
+  "demoFirmId": 1,
+  "demoAccounts": {
+    "owner": "GB2DYJI3ICFUXNNBHHXGEIXROEIVJ6TPWAX4D2ZJYBV2UFJVV7ET76BW",
+    "intake": "GBJXAFMJO763HC3UM3Q2ODIZIOU73OCJVBFN4G3IXT75O56MEBIGHU4Y",
+    "phoneSystem": "GCZSMWHGOPXAHGJXC7DL5MYLTUII37UBEFF6KDBK4DEAOAQH7KBFZGGE",
+    "removedStaff": "GCGAIO3LTJZMDBGI2THYKBQQVVOPWQ4R3JIDIVMYCCPVY5CLZXBADKRX",
+    "outsideObserver": "GAB5EQPKR2XHREN6XZA3TCCC4SEZXXYFEZ7T3X3427TW7WHK7CXS5CSD"
+  },
+  "demoLeads": {
+    "retained": {
+      "id": 1,
+      "source": "Call",
+      "fictionalRecord": "Fictional caller A: car wreck, wants a consult"
+    },
+    "notAFit": {
+      "id": 2,
+      "source": "Web",
+      "fictionalRecord": "Fictional web form B: landlord dispute"
+    },
+    "lateLost": {
+      "id": 3,
+      "source": "Text",
+      "fictionalRecord": "Fictional text C: DUI question"
+    },
+    "ignored": {
+      "id": 4,
+      "source": "Referral",
+      "fictionalRecord": "Fictional referral D: estate question"
+    },
+    "booked": {
+      "id": 5,
+      "source": "Call",
+      "fictionalRecord": "Fictional caller E: workplace injury"
+    },
+    "responded": {
+      "id": 6,
+      "source": "Web",
+      "fictionalRecord": "Fictional web form F: name change"
+    }
+  },
+  "transactions": [
+    {
+      "label": "upload wasm",
+      "hash": "694aba5ed75c21ed82b1eeb1883fd6dc22e8dad27973f48e203e832a13e77826",
+      "url": "https://stellar.expert/explorer/testnet/tx/694aba5ed75c21ed82b1eeb1883fd6dc22e8dad27973f48e203e832a13e77826",
+      "ledger": 6540979
+    },
+    {
+      "label": "deploy contract",
+      "hash": "2aa86368b7ce491b0a6ff8345f7c8ad62c4091d2a217435297c07c4d6d0e5705",
+      "url": "https://stellar.expert/explorer/testnet/tx/2aa86368b7ce491b0a6ff8345f7c8ad62c4091d2a217435297c07c4d6d0e5705",
+      "ledger": 6540980
+    },
+    {
+      "label": "register firm, SLA 60 s",
+      "hash": "cc69ff6ad523766d7bb9610ba5e01461d61d72a9887da9681107d6cf4b2c5b83",
+      "url": "https://stellar.expert/explorer/testnet/tx/cc69ff6ad523766d7bb9610ba5e01461d61d72a9887da9681107d6cf4b2c5b83",
+      "ledger": 6540981
+    },
+    {
+      "label": "owner adds intake coordinator",
+      "hash": "b409c622b153cbaf0b3c18d43651c1959f094b7da0f133f381438915eac8c640",
+      "url": "https://stellar.expert/explorer/testnet/tx/b409c622b153cbaf0b3c18d43651c1959f094b7da0f133f381438915eac8c640",
+      "ledger": 6540982
+    },
+    {
+      "label": "owner adds phone system key",
+      "hash": "bcceb3165383bece10ed1c3e4e10d3bea741b7e7bc2625013ad6da3b30c4ba7d",
+      "url": "https://stellar.expert/explorer/testnet/tx/bcceb3165383bece10ed1c3e4e10d3bea741b7e7bc2625013ad6da3b30c4ba7d",
+      "ledger": 6540983
+    },
+    {
+      "label": "owner adds temporary staff",
+      "hash": "db4ddb8d287a4a0be6aa4e5ff0703a5fe8dba81628f73ba83c566e522d37cde6",
+      "url": "https://stellar.expert/explorer/testnet/tx/db4ddb8d287a4a0be6aa4e5ff0703a5fe8dba81628f73ba83c566e522d37cde6",
+      "ledger": 6540984
+    },
+    {
+      "label": "owner removes temporary staff",
+      "hash": "4abb60932e894922a05d3a48fff63ad04037b1ebde96dbad14a9caf4657809de",
+      "url": "https://stellar.expert/explorer/testnet/tx/4abb60932e894922a05d3a48fff63ad04037b1ebde96dbad14a9caf4657809de",
+      "ledger": 6540985
+    },
+    {
+      "label": "lead A logged by phone key (Call)",
+      "hash": "73d0da5d35ca503e74f3672de3a88c939275ff36a36895b2c3643558f7b0b605",
+      "url": "https://stellar.expert/explorer/testnet/tx/73d0da5d35ca503e74f3672de3a88c939275ff36a36895b2c3643558f7b0b605",
+      "ledger": 6540986
+    },
+    {
+      "label": "lead A first response: Reached (inside SLA)",
+      "hash": "c0e622f7c0e5a3fe1e2f6231fbac4cb5c63ca15ed9d59ef72415b7f80008d83f",
+      "url": "https://stellar.expert/explorer/testnet/tx/c0e622f7c0e5a3fe1e2f6231fbac4cb5c63ca15ed9d59ef72415b7f80008d83f",
+      "ledger": 6540987
+    },
+    {
+      "label": "lead B logged by intake (Web)",
+      "hash": "5935024ef0b4535b08be4359ade6a2ebf7048ebb1d92cbff91412deaa1b258d6",
+      "url": "https://stellar.expert/explorer/testnet/tx/5935024ef0b4535b08be4359ade6a2ebf7048ebb1d92cbff91412deaa1b258d6",
+      "ledger": 6540988
+    },
+    {
+      "label": "lead B first response: Text (inside SLA)",
+      "hash": "366e0073a976eb76d76859eb0d5e1257bdcca1b4049b4b03d2b84deace1299f1",
+      "url": "https://stellar.expert/explorer/testnet/tx/366e0073a976eb76d76859eb0d5e1257bdcca1b4049b4b03d2b84deace1299f1",
+      "ledger": 6540989
+    },
+    {
+      "label": "lead A consult booked",
+      "hash": "233ba8fde620e30596ba9b6a598beff50ce7dc28787035248ef356cfbebd1511",
+      "url": "https://stellar.expert/explorer/testnet/tx/233ba8fde620e30596ba9b6a598beff50ce7dc28787035248ef356cfbebd1511",
+      "ledger": 6540990
+    },
+    {
+      "label": "lead A closed: Retained",
+      "hash": "ea613436cb5d89fd6ffc4cae5c405378567c44657102d3ee236d5ff2b979fb7b",
+      "url": "https://stellar.expert/explorer/testnet/tx/ea613436cb5d89fd6ffc4cae5c405378567c44657102d3ee236d5ff2b979fb7b",
+      "ledger": 6540991
+    },
+    {
+      "label": "lead B closed: Not a fit",
+      "hash": "32c441e7377bc4ac085c7960109b65aad7f81c31b9de552e4b8a5c3df67c2384",
+      "url": "https://stellar.expert/explorer/testnet/tx/32c441e7377bc4ac085c7960109b65aad7f81c31b9de552e4b8a5c3df67c2384",
+      "ledger": 6540993
+    },
+    {
+      "label": "lead C logged by phone key (Text)",
+      "hash": "8533e74817564c92163c5a881382e85fcd7e9804539d0b9e5b768133a562eaf0",
+      "url": "https://stellar.expert/explorer/testnet/tx/8533e74817564c92163c5a881382e85fcd7e9804539d0b9e5b768133a562eaf0",
+      "ledger": 6540994
+    },
+    {
+      "label": "lead D logged by intake (Referral)",
+      "hash": "c27ae7672be8d4a409324e497bcd77fcf5f4ec445fd4358b1ea13936fd8d64b8",
+      "url": "https://stellar.expert/explorer/testnet/tx/c27ae7672be8d4a409324e497bcd77fcf5f4ec445fd4358b1ea13936fd8d64b8",
+      "ledger": 6540995
+    },
+    {
+      "label": "owner sets SLA to 120 s (new leads only)",
+      "hash": "35e3a7cbf51711638bb6e24bd0fa5adb3fdf1c5edf469817cfda5820cf416468",
+      "url": "https://stellar.expert/explorer/testnet/tx/35e3a7cbf51711638bb6e24bd0fa5adb3fdf1c5edf469817cfda5820cf416468",
+      "ledger": 6540996
+    },
+    {
+      "label": "lead E logged by phone key (Call), SLA 120 s",
+      "hash": "3ebe05bbc2645021086895e474e0bba86dff36e8806586a20b2dde1189da408c",
+      "url": "https://stellar.expert/explorer/testnet/tx/3ebe05bbc2645021086895e474e0bba86dff36e8806586a20b2dde1189da408c",
+      "ledger": 6540997
+    },
+    {
+      "label": "lead F logged by intake (Web), SLA 120 s",
+      "hash": "33e384c4c82d8c5cd2dd200332ee26772f0da9ea853da89ec5592822cf58e795",
+      "url": "https://stellar.expert/explorer/testnet/tx/33e384c4c82d8c5cd2dd200332ee26772f0da9ea853da89ec5592822cf58e795",
+      "ledger": 6540998
+    },
+    {
+      "label": "lead E first response: Reached (inside SLA)",
+      "hash": "817902c3530f66f77a64f88b536cb97886c97221c149fc1a1fd00d82a20fe497",
+      "url": "https://stellar.expert/explorer/testnet/tx/817902c3530f66f77a64f88b536cb97886c97221c149fc1a1fd00d82a20fe497",
+      "ledger": 6541011
+    },
+    {
+      "label": "lead F first response: No answer (left open)",
+      "hash": "f245c5a05ac322333b40c221892edc918118e91a412eb60bd92dcc6e0506c227",
+      "url": "https://stellar.expert/explorer/testnet/tx/f245c5a05ac322333b40c221892edc918118e91a412eb60bd92dcc6e0506c227",
+      "ledger": 6541012
+    },
+    {
+      "label": "lead E consult booked (left open)",
+      "hash": "4727c9e4ab0e311cd3f2a7e6cf4e940e2c62c18128aca283bfb81fa8db34dfb8",
+      "url": "https://stellar.expert/explorer/testnet/tx/4727c9e4ab0e311cd3f2a7e6cf4e940e2c62c18128aca283bfb81fa8db34dfb8",
+      "ledger": 6541013
+    },
+    {
+      "label": "lead C first response: Voicemail (late, breach)",
+      "hash": "4f76b73d241ebbdd28efdf2e9ed05c11b8d480ff56392037a2f3d9857da61772",
+      "url": "https://stellar.expert/explorer/testnet/tx/4f76b73d241ebbdd28efdf2e9ed05c11b8d480ff56392037a2f3d9857da61772",
+      "ledger": 6541014
+    },
+    {
+      "label": "lead C closed: Lost",
+      "hash": "ed4ab6989c11da07f42f8c229ccbd4a86b7f44c97d826425c9ae3524e88de08d",
+      "url": "https://stellar.expert/explorer/testnet/tx/ed4ab6989c11da07f42f8c229ccbd4a86b7f44c97d826425c9ae3524e88de08d",
+      "ledger": 6541015
+    },
+    {
+      "label": "anyone flags lead D overdue (breach on record)",
+      "hash": "e68dc023623b201aba715270d1e085b568d877d23a2fb614b2e458052269cc4b",
+      "url": "https://stellar.expert/explorer/testnet/tx/e68dc023623b201aba715270d1e085b568d877d23a2fb614b2e458052269cc4b",
+      "ledger": 6541018
+    }
+  ]
+}
