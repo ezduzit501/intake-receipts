@@ -101,7 +101,7 @@ The firm hashes its own record, for example its internal lead id plus a timestam
 - **Ledger timestamp** as the only clock (`env.ledger().timestamp()`).
 - **`require_auth`** on the owner for admin calls and on the named staff address for lead writes.
 - **Persistent and instance storage** with TTL extension, typed `#[contracttype]` structs and enums, `#[contractevent]` events.
-- **Soroban RPC** from the browser for read-only `simulateTransaction` calls, with `@stellar/stellar-sdk` 15.
+- **Soroban RPC** from the browser for read-only `simulateTransaction` calls, with `@stellar/stellar-sdk` 16.4.
 - **Friendbot** funded throwaway testnet accounts in the deploy script.
 
 ## How to run

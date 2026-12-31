@@ -35,7 +35,7 @@ A Soroban contract that keeps a tamper-evident response-time record:
 
 ## How Stellar is used
 
-Soroban contract in Rust (soroban-sdk 30.1.0): typed errors, typed structs and enums, events on every state change, `require_auth` on the owner and on the named staff key, persistent storage with TTL extension, checked math. The ledger timestamp is the only clock. The dashboard reads the contract over Soroban RPC with `@stellar/stellar-sdk` 15 (read-only simulation, no wallet). The deploy script uses friendbot-funded throwaway testnet accounts.
+Soroban contract in Rust (soroban-sdk 30.1.0): typed errors, typed structs and enums, events on every state change, `require_auth` on the owner and on the named staff key, persistent storage with TTL extension, checked math. The ledger timestamp is the only clock. The dashboard reads the contract over Soroban RPC with `@stellar/stellar-sdk` 16.4 (read-only simulation, no wallet). The deploy script uses friendbot-funded throwaway testnet accounts.
 
 ## Proof
 

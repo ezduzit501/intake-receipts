@@ -8,8 +8,8 @@ const RPC_URL_DEFAULT = "https://soroban-testnet.stellar.org";
 const PASSPHRASE = "Test SDF Network ; September 2015";
 const EXPLORER = "https://stellar.expert/explorer/testnet";
 const SDK_SOURCES = [
-  "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@15/+esm",
-  "https://esm.sh/@stellar/stellar-sdk@15",
+  "https://cdn.jsdelivr.net/npm/@stellar/stellar-sdk@16.4.1/+esm",
+  "https://esm.sh/@stellar/stellar-sdk@16.4.1",
 ];
 const RING_C = 2 * Math.PI * 58;
 
