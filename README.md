@@ -150,7 +150,12 @@ sha256sum -c artifacts/SHA256SUMS
 
 ## Testnet proof
 
-**intake-sla contract (this version): pending deploy.** The sandbox this version was built in can not reach Stellar testnet. Once `node scripts/deploy-and-seed.mjs` or the Deploy to testnet action runs, the contract ID and every transaction are in `deployments/testnet.json`, and the dashboard shows them.
+**`intake-sla` is deployed on Stellar testnet** (December 31, 2026, protocol 30, by this repo's Deploy to testnet GitHub Action).
+
+- Contract ID: `CDA5CQDSSVEQ5M4JZBZKPDLXVR7THOE6C2RQG6LHKZEZCX6PWLUC3GU4` ([stellar.expert](https://stellar.expert/explorer/testnet/contract/CDA5CQDSSVEQ5M4JZBZKPDLXVR7THOE6C2RQG6LHKZEZCX6PWLUC3GU4))
+- Deploy transaction: `2aa86368b7ce491b0a6ff8345f7c8ad62c4091d2a217435297c07c4d6d0e5705` ([stellar.expert](https://stellar.expert/explorer/testnet/tx/2aa86368b7ce491b0a6ff8345f7c8ad62c4091d2a217435297c07c4d6d0e5705))
+- Wasm SHA-256 on chain: `515e3ffd781f4a2587521048a35ee0dfe52583c1b1cf3cfe9d6f6fb76d97bbaf`, the same as `artifacts/SHA256SUMS`.
+- All 25 transactions (upload, deploy and demo seeding), each labeled with its explorer link: [`deployments/testnet.json`](deployments/testnet.json).
 
 Committed wasm (SHA-256, also in `artifacts/SHA256SUMS`):
 
@@ -165,8 +170,8 @@ Committed wasm (SHA-256, also in `artifacts/SHA256SUMS`):
 ## Honest scope
 
 - **Real:** the Soroban contract, its 29 tests, both committed wasm builds and their hashes, the deploy script, the simulation and its tests, the dashboard, CI.
-- **Simulated:** everything the dashboard shows until a deployment file exists. All firms, leads and people are fictional.
-- **Not done yet:** the new contract is not deployed (pending deploy). No phone system or CRM integration: a firm would call `log_lead` from its own system. No wallet in the dashboard. No mainnet. No paying customers, partners or users are claimed.
+- **Simulated:** the seeded demo leads on chain are fictional, and without a network the dashboard falls back to a labeled simulation. All firms, leads and people are fictional.
+- **Not done yet:** no phone system or CRM integration: a firm would call `log_lead` from its own system. No wallet in the dashboard. No mainnet. No paying customers, partners or users are claimed.
 - **Known limits:** the ledger clock moves in steps of about 5 seconds, so response times are accurate to a ledger, not to the second. The contract proves when a lead was logged and answered on chain. It can not prove a call happened in real life. That still depends on staff logging honestly and promptly, which the timestamps make visible.
 
 Not legal advice. This tool tracks response times. It does not judge any rule of professional conduct.

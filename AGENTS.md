@@ -22,6 +22,6 @@ cargo install --locked stellar-cli@30.1.0 --no-default-features
 Facts:
 
 - Contract source: `contracts/intake-sla/src/lib.rs`. Tests: `contracts/intake-sla/src/test.rs`.
-- New contract: pending deploy. After a deploy, the contract ID and every tx hash are in `deployments/testnet.json`.
+- New contract `intake-sla` contract ID: `CDA5CQDSSVEQ5M4JZBZKPDLXVR7THOE6C2RQG6LHKZEZCX6PWLUC3GU4` (https://stellar.expert/explorer/testnet/contract/CDA5CQDSSVEQ5M4JZBZKPDLXVR7THOE6C2RQG6LHKZEZCX6PWLUC3GU4). Deploy transaction: `2aa86368b7ce491b0a6ff8345f7c8ad62c4091d2a217435297c07c4d6d0e5705`. All 25 transactions are in `deployments/testnet.json`.
 - `proofs/v1-2026-12-25.json` is the earlier v1 classic ManageData transaction, made by the earlier version of this repo. It is not this contract.
 - All demo data is fictional. Not legal advice. Testnet only.
